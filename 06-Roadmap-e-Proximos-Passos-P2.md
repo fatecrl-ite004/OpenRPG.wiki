@@ -1,71 +1,55 @@
-# 🚀 6. Roadmap e Próximos Passos (P2)
+# 🚀 6. Entregas da P2 e Próximos Passos
 
-## 6.1 Retrospectiva da P1: O que foi alcançado
+## 6.1 Consolidação das Entregas da Segunda Avaliação (P2)
 
-A primeira fase de desenvolvimento (**P1**) consolidou o núcleo funcional e a identidade do **OpenRPG**:
+A entrega da **P2** expandiu significativamente a maturidade do **OpenRPG**, atendendo aos requisitos de portabilidade, usabilidade, acessibilidade e separação de perfis:
 
 ```
-[ Planejado no README Original ] ────► [ Entregue com Êxito na P1 ]
-  • Cadastro de campanhas/sessões         ✅ Hub multi-campanhas com isolamento total
-  • Painel de combatentes e vida          ✅ Fila dinâmica de iniciativa, HP e munição
-  • Rolador poliédrico                    ✅ Rolador rápido de d4 a d100
-  • Fichas de personagem                  ✅ Fichas com parâmetros dinâmicos customizáveis
-  • Anotações de campanha                 ✅ Bloco de notas com auto-save no painel
+[ Planejado no Backlog ] ────────────────► [ Entregue com Sucesso na P2 ]
+  • Portabilidade JSON                   ✅ Exportação/Importação de Campanhas e Fichas (.json)
+  • Separação de Papéis                  ✅ Vitrine neutra + Área do Jogador Standalone
+  • Gestão de Inventário                 ✅ Mochila/Inventário estruturado em todas as fichas
+  • Acessibilidade Universal             ✅ Escala de fonte, modo dislexia (Lexend), alto contraste e voz
+  • Feedback de Usabilidade              ✅ Notificações Toast nativas (substituição de alert)
+  • Unificação do Painel do Mestre       ✅ Gestão de campanhas consolidada em mestre.html
 ```
-
-### Principais Aprendizados Técnicos:
-1. **Poder do Vanilla JavaScript:** A ausência de dependências externas complexas proporcionou uma velocidade de resposta imediata na manipulação do DOM e simplificou drasticamente a manutenção do código.
-2. **Eficácia do Isolamento por ID no Storage:** A convenção de chaveamento por campanha no LocalStorage preveniu conflitos de estado e viabilizou testes rápidos com múltiplos cenários.
-3. **Validação da Usabilidade:** O design escuro com alto contraste e badges de status coloridos mostrou-se ergonômico e intuitivo para sessões noturnas.
 
 ---
 
-## 6.2 Backlog Priorizado para a Segunda Avaliação (P2)
+## 6.2 O que Resta Desenvolver (Backlog Futuro / Próximos Passos)
 
-Para a segunda etapa do projeto (**P2**), o foco estratégico será a **portabilidade dos dados**, **sincronização multiusuário** e o **aprofundamento das regras de jogo**.
+Com os avanços antecipados e entregues na P2, o backlog de evolução futura concentra-se na personalização estética avançada e conectividade em rede:
 
 ```mermaid
 gantt
-    title Planejamento de Desenvolvimento para a P2
+    title Evolução Futura do OpenRPG
     dateFormat  YYYY-MM-DD
-    section Portabilidade
-    Exportação/Importação JSON       :a1, 2026-10-26, 12d
-    section Sistema de Itens
-    Módulo de Inventário e Carga     :a2, 2026-11-08, 14d
-    section Dados & Log
-    Histórico de Rolagens Auditável :a3, 2026-11-20, 10d
+    section Customização Visual
+    Temas Estéticos (Pergaminho, Cyberpunk, Grimdark) :b1, 2026-11-20, 12d
+    Criador de Temas Customizados pelo Usuário        :b2, 2026-12-02, 14d
     section Conectividade
-    Estudo de Backend / WebSocket   :a4, 2026-11-28, 16d
-    section Validação Final
-    Testes de Usabilidade e Apresentação P2 :a5, 2026-12-12, 8d
+    Sincronização em Tempo Real (WebSocket / Backend) :b3, 2026-12-16, 20d
+    section Expansão de Jogo
+    Grid Tático 2D / Fog of War Simplificado          :b4, 2027-01-05, 18d
 ```
 
-### Detalhamento das Metas da P2:
+### Detalhamento dos Próximos Passos:
 
-1. **Exportação e Importação Portátil de Campanhas (JSON):**
-   * Permitir que o Mestre baixe um arquivo `.json` com o estado completo de sua campanha (fichas, combates, jogadores e notas).
-   * Possibilitar a importação direta desse arquivo em qualquer outro computador ou navegador sem perder dados.
+1. **Temas Visuais Estéticos e Personalização Completa:**
+   * Ativação dos temas já mapeados na interface: *Pergaminho Fantasia* (medieval/sépias), *Cyberpunk Night* (neon/azul escuro) e *Grimdark Monocromo* (grafite de alto foco).
+   * **Criador de Temas Customizados:** Painel interativo para o usuário escolher suas próprias cores primárias, de fundo e de destaque, salvando seus temas personalizados no navegador.
 
-2. **Módulo de Inventário e Equipamentos:**
-   * Gestão detalhada de itens carregados por cada personagem.
-   * Cálculo automático de peso total versus capacidade de carga máxima.
+2. **Sincronização em Tempo Real (Multiplayer / Backend):**
+   * Evolução do modelo client-side para comunicação via WebSockets, permitindo que alterações feitas pelo mestre no combate sejam refletidas instantaneamente na tela dos jogadores em tempo real.
 
-3. **Histórico e Log de Rolagem de Dados:**
-   * Painel de auditoria das rolagens com registro de data/hora, tipo de dado utilizado e resultado obtido.
-
-4. **Sincronização em Tempo Real (Multiplayer):**
-   * Evolução da camada de persistência para uma API backend com WebSockets, permitindo que alterações feitas pelo Mestre sejam refletidas instantaneamente nas telas dos jogadores em seus próprios celulares ou notebooks. 
-
-5. **Refinamento de Usabilidade e Acessibilidade:**
-   * Ajustes de microinterações, atalhos de teclado para rolagem rápida e opções de temas visuais (Fantasia Clássica, Cyberpunk e Terror).
+3. **Grid Tático e Mapas 2D Simplificados:**
+   * Ferramenta enxuta para posicionamento de fichas/tokens em mapa quadriculado sem a lentidão de VTTs pesados.
 
 ---
 
-## 6.3 Conclusão da Apresentação P1
+## 6.3 Conclusão da P2
 
-O **OpenRPG** cumpriu com sucesso todos os objetivos propostos para a entrega da P1. A plataforma entrega uma solução enxuta, confiável e altamente funcional para a comunidade de RPG de mesa, combinando simplicidade de uso com recursos avançados de combate e parametrização de fichas.
-
-A base de código estabelecida serve como alicerce sólido para a expansão multiusuário e novos recursos previstos para a entrega final da disciplina.
+O **OpenRPG** atinge na **P2** um patamar completo de aplicação utilizável em mesas reais de RPG, tanto para mestres quanto para jogadores avulsos. A proposta de agilidade sem sobrecarga operacional foi comprovada através de uma arquitetura leve, portabilidade transparente em JSON e foco na narrativa.
 
 ---
 

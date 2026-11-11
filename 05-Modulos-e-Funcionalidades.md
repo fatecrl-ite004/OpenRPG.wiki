@@ -1,99 +1,57 @@
 # ⚙️ 5. Módulos e Funcionalidades Desenvolvidas
 
-A entrega da **P1** do **OpenRPG** é composta por quatro módulos interdependentes, projetados para cobrir o ciclo completo de preparação e condução de uma sessão de RPG de mesa.
+A entrega da **P2** do **OpenRPG** expandiu a plataforma para uma suíte completa composta por 5 módulos especializados:
 
 ---
 
-## 5.1 Módulo 1: Hub de Campanhas (`index.html`)
+## 5.1 Módulo 1: Vitrine de Entrada e Roteamento (`index.html`)
 
-O Hub de Campanhas é o ponto de entrada da aplicação e atua como o orquestrador do isolamento de dados.
-
-```
-+-----------------------------------------------------------------+
-|  [◀] OpenRPG         [ 🏠 Início ] [ ⚔️ Combate ] [ 👑 Mestre ]  |
-+-----------------------------------------------------------------+
-|                                                                 |
-|   🎲 CAMPANHA ATIVA: A Mina Perdida (Cenário: Fantasia Medieval)|
-|   [ ⚔️ Ir para Combate ]        [ 👑 Ir para Painel do Mestre ]   |
-|                                                                 |
-|   📚 TODAS AS CAMPANHAS               [ + Nova Campanha ]       |
-|   • A Mina Perdida (Ativa)                  [✏️ Editar]         |
-|   • Neon Syndicate (Cyberpunk)              [Trocar] [✕]        |
-|   • O Chamado das Sombras (Terror)          [Trocar] [✕]        |
-+-----------------------------------------------------------------+
-```
-
-### Funcionalidades do Módulo:
-* **Criação e Configuração de Campanhas:** O usuário define o nome da mesa, cenário/ambientação temática e uma sinopse narrativa.
-* **Chaveamento Ativo:** Ao selecionar uma campanha diferente, a aplicação redireciona automaticamente o ponteiro do LocalStorage, garantindo que combates, anotações e fichas não se misturem.
-* **Exclusão com Limpeza em Cascata:** Ao excluir uma campanha, o sistema limpa com segurança todas as chaves associadas àquele ID (`openrpg_personagens_<id>`, `openrpg_jogadores_<id>`, etc.).
-* **Sidebar Persistente:** O menu lateral expansível preserva seu estado (aberto ou recolhido) entre recargas de tela.
+A porta de entrada do OpenRPG foi reprojetada para atuar como uma **vitrine neutra e imersiva**, sem menus laterais ou poluição de dados de campanha:
+* **Entrada por Papel:** Escolha direta entre **"👑 Entrar como Mestre"** (direciona para `mestre.html`) e **"🗡️ Entrar como Jogador"** (direciona para `jogador.html`).
+* **Apresentação de Recursos:** Destaques visuais das capacidades da plataforma (combate ágil, fichas universais, funcionamento 100% offline e sem login).
+* **Configurações Rápidas:** Acesso ao modal de acessibilidade e preferências visuais direto no topo.
 
 ---
 
-## 5.2 Módulo 2: Controle de Sessão e Combate (`combate.html`)
+## 5.2 Módulo 2: Área do Jogador Standalone (`jogador.html`)
 
-Desenvolvido para eliminar o estresse dos encontros táticos e garantir um ritmo acelerado durante os combates.
-
-```mermaid
-flowchart TD
-    A["Cadastrar Combatente (Nome, HP, Inic, Dor, Armas)"] --> B["Inserção no Array de Combatentes"]
-    B --> C["Ordenação Automática: .sort(Iniciativa Decrescente)"]
-    C --> D["Renderização dos Cards com Rank (#1, #2...)"]
-    D --> E{"Alteração de Vida no Card"}
-    E -- "Vida > 0" --> F["Status: ⚔️ Ativo | Barra Verde/Amarela"]
-    E -- "Vida <= 0" --> G["Status: 💀 Caído | Estilo .is-defeated"]
-```
-
-### Recursos de Destaque:
-* **Fila de Iniciativa Inteligente:** Os participantes são ordenados automaticamente em tempo real do maior para o menor valor de iniciativa, exibindo um distintivo de posição (`#1`, `#2`, `#3`).
-* **Barra de Vida Dinâmica:** A barra de integridade reage instantaneamente aos pontos de vida inseridos, alternando entre três faixas visuais (`health-high` > 50%, `health-mid` 20% a 50%, e `health-low` < 20%).
-* **Indicador de Baixa (`💀 Caído`):** Combatentes com 0 ou menos pontos de vida recebem opacidade reduzida e destaque visual vermelho, indicando inconsciência ou morte.
-* **Acompanhamento de Munição:** Três slots dedicados com campos para munição atual, capacidade total e limite por pente/carregador.
-* **Duplicação Rápida:** Botão de clone que permite duplicar criaturas instantaneamente (ex.: "Lobo 1", "Lobo 1 (Cópia)"), economizando tempo no preparo de encontros com múltiplos inimigos.
+Módulo exclusivo desenvolvido na P2 para jogadores gerenciarem suas fichas de forma autônoma:
+* **Foco no Personagem:** Interface limpa sem opções de campanhas ou ferramentas de mestre, contendo botão direto de retorno à Home.
+* **Estatísticas Vitais & Combate:** Controle de Vida Máxima (HP), Vida Atual (com botões de cálculo rápido `-5`, `-1`, `+1`, `+5`, `Max`), Defesa (CA) e Iniciativa.
+* **Mochila e Inventário Integrado:** Registro completo de equipamentos, armas, consumíveis e moedas.
+* **Atributos Modulares:** Configuração livre de atributos/perícias com suporte ao padrão D&D/d20 ou criação dinâmica de novos campos (ex.: Sanidade, Mana).
+* **Portabilidade Direta:** Botões para **Salvar Ficha** localmente, **Exportar Ficha (.json)** e **Importar Ficha (.json)** com leitura automática de formato.
 
 ---
 
-## 5.3 Módulo 3: Painel do Mestre (`mestre.html`)
+## 5.3 Módulo 3: Painel do Mestre com Campanhas Unificadas (`mestre.html`)
 
-O cockpit do Mestre para consulta rápida e gerenciamento da mesa sem sair da tela.
-
-### Divisão em Dois Painéis:
-1. **Cadastro Rápido de Jogadores da Campanha:**
-   * Lista enxuta contendo nome do jogador, classe/ocupação e vida máxima.
-   * Permite ao mestre saber em um vislumbre quais são os personagens oficiais integrantes da mesa.
-2. **Caixa de Ferramentas do Narrador:**
-   * **Rolador Poliédrico Integrado:** Botões dedicados para os dados clássicos de RPG: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` e `d100`. Os resultados são gerados instantaneamente com indicação em destaque visual.
-   * **Bloco de Notas Contínuo (Auto-Save):** Área de rascunho de texto livre com salvamento automático a cada digitação através do evento `oninput`. Informações sobre segredos da trama, pistas encontradas e nomes improvisados de NPCs nunca são perdidas.
+O cockpit do narrador centraliza o controle geral da mesa:
+* **Gerenciamento de Campanhas Integrado:** Criação, edição, seleção ativa, exclusão em cascata e backup geral em JSON diretamente no topo do painel.
+* **Cadastro Rápido de Jogadores:** Registro ágil de participantes vinculados à campanha ativa.
+* **Bloco de Notas Contínuo (Auto-Save):** Área de anotações secretas persistida a cada digitação (`oninput`) de forma isolada por campanha.
+* **Rolador Poliédrico:** Rolagem com gerador pseudoaleatório de d4 a d100, atalhos de teclado (1 a 7) e narração sonora opcional.
 
 ---
 
 ## 5.4 Módulo 4: Gerenciador de Fichas Parametrizáveis (`fichas.html`)
 
-Uma das inovações centrais do OpenRPG é a independência de regras fixas através de um construtor dinâmico de atributos.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Mestre as Mestre (DM)
-    participant Modulo as Módulo de Fichas
-    actor Jogador as Jogador / Ficha
-    
-    Mestre->>Modulo: Cria Parâmetro ("Força", tipo: Número)
-    Mestre->>Modulo: Cria Parâmetro ("Histórico", tipo: Texto)
-    Modulo-->>Modulo: Salva schema na campanha ativa
-    Jogador->>Modulo: Cadastra nova ficha vinculada ao Jogador
-    Modulo->>Jogador: Gera formulário dinâmico com os parâmetros criados
-    Jogador->>Modulo: Preenche valores e clica em Salvar Alterações
-    Modulo-->>Modulo: Persiste dados no LocalStorage
-```
-
-### Funcionalidades do Módulo:
-* **Criação Livre de Parâmetros:** O mestre cria os campos que seu sistema exigir (ex.: Força, Destreza, Sanidade, Pontos de Mana, Defesa).
-* **Tipagem Flexível:** Suporte a dados numéricos ou textuais, renderizando automaticamente inputs adaptados no formulário.
-* **Vinculação de Personagem:** As fichas são indexadas ao nome do jogador e salvas dentro da campanha em uso.
-* **Editor Interativo:** Permite carregar qualquer ficha existente para edição rápida dos atributos em tempo real.
+Motor de fichas flexível para qualquer sistema de RPG de mesa:
+* **Criação Livre de Parâmetros da Campanha:** O mestre cria atributos globais (Texto ou Número) que se propagam para as fichas daquela campanha.
+* **Preenchimento Individual de Fichas:** Editor completo de vida, iniciativa, defesa, parâmetros e mochila.
+* **Exportação e Importação Individual (`EXPORTAR` / `IMPORTAR`):** Cada ficha pode ser exportada individualmente em arquivo `.json` ou importada diretamente para a lista da campanha ativa.
+* **Envio Direto para Combate:** Botão `⚔️ Ao Combate` que injeta o personagem na simulação com HP, CA e iniciativa prontos.
 
 ---
 
-[← Arquitetura e Tecnologias](04-Arquitetura-e-Tecnologias) | [Próximo: Roadmap e Próximos Passos (P2) →](06-Roadmap-e-Proximos-Passos-P2)
+## 5.5 Módulo 5: Simulação de Combate Tático (`combate.html`)
+
+Gerenciador de encontros focado em ritmo ágil e baixa sobrecarga operacional:
+* **Fila de Iniciativa Automática:** Ordenação instantânea dos combatentes da maior para a menor iniciativa.
+* **Controle de Rodadas e Turnos:** Rastreamento do combatente ativo na rodada com atalhos de teclado (Espaço / Setas).
+* **Barras de Vida e Status:** Cálculo reativo com faixas visuais de integridade e indicador de baixa (`💀 Caído`).
+* **Munição e Armas:** Monitoramento de cartuchos e recargas para até 3 armas por participante.
+
+---
+
+[← Arquitetura e Tecnologias](04-Arquitetura-e-Tecnologias) | [Próximo: Entregas da P2 e Próximos Passos →](06-Roadmap-e-Proximos-Passos-P2)

@@ -2,40 +2,55 @@
 
 ## 4.1 Visão Geral da Arquitetura
 
-Na entrega da **P1**, a arquitetura do **OpenRPG** foi projetada visando máxima simplicidade, velocidade de inicialização e ausência de atrito de implantação. A solução opera como uma **Single-Device Web Application** estruturada em páginas estáticas interconectadas por uma folha de estilo unificada e um barramento de dados client-side padronizado.
+Na entrega da **P2**, a arquitetura do **OpenRPG** foi aprimorada com a separação clara de papéis e fluxos de navegação:
+* **Vitrine Neutra (`index.html`)**: Ponto de entrada independente, sem menus laterais ou vínculo de campanhas, roteando diretamente para a Área do Mestre ou do Jogador.
+* **Área do Jogador (`jogador.html`)**: Aplicação standalone dedicada para gerenciar a ficha pessoal, inventário/mochila e dados vitais de forma isolada.
+* **Área do Mestre (`mestre.html`, `fichas.html`, `combate.html`)**: Conjunto unificado de ferramentas para o narrador com gestão de campanhas, fichas com parâmetros customizados e simulação de combate tático.
 
 ```mermaid
 flowchart TD
-    subgraph Apresentacao["Camada de Apresentação (Interface)"]
-        A["🏠 Início / Hub de Campanhas<br/>(index.html)"]
-        B["⚔️ Sessão & Combate<br/>(combate.html)"]
-        C["👑 Painel do Mestre<br/>(mestre.html)"]
-        D["📄 Fichas de Personagem<br/>(fichas.html)"]
+    subgraph Vitrine["Entrada / Vitrine (Acesso Neutro)"]
+        IDX["🏠 Vitrine OpenRPG<br/>(index.html)"]
     end
 
-    subgraph Estilo["Design System & Estilo"]
-        CSS["🎨 Folha de Estilos Unificada (style.css)<br/>- CSS Custom Properties<br/>- Paleta Dark Mode<br/>- Flexbox & CSS Grid"]
+    subgraph Jogador["Área do Jogador (Standalone)"]
+        JOG["🗡️ Ficha do Jogador & Inventário<br/>(jogador.html)"]
     end
 
-    subgraph Logica["Camada de Lógica & Estado (JavaScript Vanilla)"]
-        JS["⚙️ Manipulação de DOM Reativa<br/>- Gestão de Eventos<br/>- Ordenação de Iniciativa<br/>- Cálculos de Status de Vida"]
+    subgraph Mestre["Área do Mestre (Suite Integrada)"]
+        MST["👑 Painel do Mestre & Campanhas<br/>(mestre.html)"]
+        FCH["📄 Fichas Parametrizáveis<br/>(fichas.html)"]
+        CBT["⚔️ Simulação de Combate<br/>(combate.html)"]
+    end
+
+    subgraph Shared["Design System & Suporte Compartilhado"]
+        CSS["🎨 style.css (Dark Design Tokens)"]
+        CFG["⚙️ settings.js (Acessibilidade, Toasts & Áudio)"]
     end
 
     subgraph Persistencia["Armazenamento Local (Client-Side)"]
-        LS[("💾 Window LocalStorage<br/>- Campanhas Cadastradas<br/>- Campanha Ativa<br/>- Combatentes por Campanha<br/>- Jogadores por Campanha<br/>- Notas do GM por Campanha<br/>- Parâmetros e Fichas")]
+        LS_CAMP[("🎲 LocalStorage: Campanhas, Combatentes, Fichas e Notas")]
+        LS_SOLO[("🗡️ LocalStorage: openrpg_jogador_ficha")]
+        LS_CFG[("⚙️ LocalStorage: openrpg_configuracoes")]
     end
 
-    A -.-> CSS
-    B -.-> CSS
-    C -.-> CSS
-    D -.-> CSS
+    IDX -->|Entrar como Jogador| JOG
+    IDX -->|Entrar como Mestre| MST
+    MST <--> FCH
+    MST <--> CBT
+    FCH <--> CBT
 
-    A --> JS
-    B --> JS
-    C --> JS
-    D --> JS
+    IDX -.-> Shared
+    JOG -.-> Shared
+    MST -.-> Shared
+    FCH -.-> Shared
+    CBT -.-> Shared
 
-    JS <--> LS
+    MST <--> LS_CAMP
+    FCH <--> LS_CAMP
+    CBT <--> LS_CAMP
+    JOG <--> LS_SOLO
+    CFG <--> LS_CFG
 ```
 
 ---
@@ -44,25 +59,26 @@ flowchart TD
 
 | Camada / Recurso | Tecnologia Empregada | Justificativa Técnica |
 | :--- | :--- | :--- |
-| **Estrutura** | **HTML5 Semântico** | Utilização de tags semânticas (`<aside>`, `<main>`, `<nav>`, `<section>`), garantindo acessibilidade, SEO e clareza estrutural. |
-| **Estilização** | **CSS3 Moderno** | Uso intensivo de Variáveis CSS (`--bg-app`, `--accent`, `--danger`), layouts modernos em CSS Grid e Flexbox, dispensando frameworks pesados como Bootstrap. |
-| **Comportamento** | **JavaScript (ES6+)** | Lógica leve executada diretamente no interpretador do navegador (V8/SpiderMonkey), com funções puras de manipulação de arrays e DOM. |
-| **Persistência** | **Web Storage (LocalStorage)** | Armazenamento de dados serializados em JSON com particionamento de chaves vinculadas ao ID da campanha selecionada. |
-| **Identidade Visual** | **WebP Icon & Dark Tokens** | Gráficos compactados em formato WebP de alta fidelidade e paleta escura que reduz fadiga ocular. |
+| **Estrutura** | **HTML5 Semântico** | Tags semânticas (`<aside>`, `<main>`, `<nav>`, `<header>`), garantindo clareza estrutural e acessibilidade nativa. |
+| **Estilização** | **CSS3 Moderno** | Custom Properties (`--bg-app`, `--accent`, `--rpg-gold`), layouts Flexbox/Grid e regras CSS limpas sem dependências externas. |
+| **Comportamento** | **JavaScript (ES6+)** | Manipulação reativa de DOM, persistência local, sistema de notificações flutuantes (toasts) e Web Audio API / Speech Synthesis para rolagem de dados. |
+| **Acessibilidade** | **A11y Tokens & Web APIs** | Ajuste dinâmico de escala de texto, tipografia Lexend para dislexia, modo de alto contraste e cancelamento de animações. |
+| **Persistência & Portabilidade** | **LocalStorage & JSON Blob** | Armazenamento cliente-side serializado com download e upload de arquivos `.json` estruturados. |
 
 ---
 
 ## 4.3 Modelo de Dados e Chaveamento LocalStorage
 
-A aplicação assegura a integridade dos dados através de uma convenção estrita de prefixos e identificadores no armazenamento local:
+A aplicação assegura integridade total através de convenções de chaveamento específicas para cada domínio de dados:
 
 ```mermaid
 erDiagram
     CAMPANHA ||--o{ COMBATENTE : "possui"
-    CAMPANHA ||--o{ JOGADOR : "possui"
-    CAMPANHA ||--o{ PARAMETRO : "define campos para"
     CAMPANHA ||--o{ FICHA : "armazena"
     CAMPANHA ||--|| NOTAS_MESTRE : "contém"
+    CAMPANHA ||--o{ PARAMETRO : "define campos para"
+    
+    JOGADOR_SOLO ||--o{ ATRIBUTO_SOLO : "possui"
 
     CAMPANHA {
         int id PK
@@ -72,52 +88,49 @@ erDiagram
     }
 
     COMBATENTE {
+        int id PK
         string nome
         int vidaAtual
         int vidaMax
         int inic
-        int dor
-        string arma1
-        string arma2
-        string arma3
-        int muni1
-        int max1
-        int lim1
-    }
-
-    JOGADOR {
-        int id PK
-        string nome
-        string classe
-        int vidaMax
-    }
-
-    PARAMETRO {
-        int id PK
-        string nome
-        string tipo
+        int ca
+        string faccao
     }
 
     FICHA {
         int id PK
         string jogador
-        json valoresParametros
+        string personagem
+        int vida
+        int iniciativa
+        int defesa
+        string mochila
+        json dados
     }
 
-    NOTAS_MESTRE {
-        string conteudoTexto
+    JOGADOR_SOLO {
+        string jogador
+        string personagem
+        string classe
+        int vida
+        int vidaAtual
+        int defesa
+        int iniciativa
+        string mochila
+        string notas
     }
 ```
 
-### Mapa de Chaves do LocalStorage:
+### Mapa de Chaves do LocalStorage Atualizado (P2):
 * `openrpg_campanhas`: Vetor com todas as campanhas cadastradas.
-* `openrpg_campanha_ativa`: Objeto com a campanha atualmente em execução na sessão.
-* `openrpg_sidebar_collapsed`: Armazena o estado visual do menu lateral (`true` ou `false`).
-* `openrpg_personagens_<id>`: Lista de combatentes da campanha de identificador `<id>`.
-* `openrpg_jogadores_<id>`: Lista de jogadores cadastrados no painel do mestre.
-* `openrpg_gm_notes_<id>`: Conteúdo textual do bloco de anotações do mestre.
-* `openrpg_parametros_<id>`: Definições de atributos criados pelo mestre para as fichas.
-* `openrpg_fichas_<id>`: Registros preenchidos de fichas associadas à campanha.
+* `openrpg_campanha_ativa`: Objeto com a campanha atualmente selecionada.
+* `openrpg_jogador_ficha`: Ficha individual persistida do jogador na área standalone.
+* `openrpg_configuracoes`: Preferências de acessibilidade (escala, alto contraste, dislexia, áudio de dados e atalhos).
+* `openrpg_fichas_<id>`: Fichas vinculadas à campanha `<id>`.
+* `openrpg_parametros_<id>`: Parâmetros customizados criados pelo mestre para a campanha `<id>`.
+* `openrpg_gm_notes_<id>`: Anotações da campanha salvas automaticamente.
+* `openrpg_combat_sim_<id>`: Estado completo do combate ativo (rodada, turno atual e combatentes).
+* `openrpg_sidebar_collapsed`: Preferência de expansão do menu lateral.
 
 ---
 
