@@ -12,38 +12,37 @@ A entrega da **P2** expandiu significativamente a maturidade do **OpenRPG**, ate
   • Acessibilidade Universal             ✅ Escala de fonte, modo dislexia (Lexend), alto contraste e voz
   • Feedback de Usabilidade              ✅ Notificações Toast nativas (substituição de alert)
   • Unificação do Painel do Mestre       ✅ Gestão de campanhas consolidada em mestre.html
+  • Temas e Criador Visual               ✅ 4 temas integrados + Criador com cores livres, fundo custom e JSON
 ```
 
 ---
 
 ## 6.2 O que Resta Desenvolver (Backlog Futuro / Próximos Passos)
 
-Com os avanços antecipados e entregues na P2, o backlog de evolução futura concentra-se na personalização estética avançada e conectividade em rede:
+Com as metas da P2 plenamente consolidadas — incluindo a suíte completa de temas e o criador visual personalizado —, o backlog de evolução futura concentra-se em conectividade e expansões táticas:
 
 ```mermaid
 gantt
-    title Evolução Futura do OpenRPG
+    title Evolução Futura do OpenRPG (Pós-P2)
     dateFormat  YYYY-MM-DD
-    section Customização Visual
-    Temas Estéticos (Pergaminho, Cyberpunk, Grimdark) :b1, 2026-11-20, 12d
-    Criador de Temas Customizados pelo Usuário        :b2, 2026-12-02, 14d
     section Conectividade
-    Sincronização em Tempo Real (WebSocket / Backend) :b3, 2026-12-16, 20d
-    section Expansão de Jogo
-    Grid Tático 2D / Fog of War Simplificado          :b4, 2027-01-05, 18d
+    Sincronização em Tempo Real (WebSocket / Backend) :b1, 2026-12-01, 21d
+    section Expansão Tática
+    Grid Tático 2D / Fog of War Simplificado          :b2, 2026-12-23, 18d
+    section Regras & Conteúdo
+    Compêndio de Regras e SRD Integrado               :b3, 2027-01-11, 15d
 ```
 
-### Detalhamento dos Próximos Passos:
+### Detalhamento dos Próximos Passos (Backlog Futuro):
 
-1. **Temas Visuais Estéticos e Personalização Completa:**
-   * Ativação dos temas já mapeados na interface: *Pergaminho Fantasia* (medieval/sépias), *Cyberpunk Night* (neon/azul escuro) e *Grimdark Monocromo* (grafite de alto foco).
-   * **Criador de Temas Customizados:** Painel interativo para o usuário escolher suas próprias cores primárias, de fundo e de destaque, salvando seus temas personalizados no navegador.
+1. **Sincronização em Tempo Real (Multiplayer / WebSockets):**
+   * Evolução do modelo client-side para comunicação bidirecional em tempo real, permitindo que alterações de vida e condições feitas pelo mestre no combate se reflitam imediatamente na tela dos jogadores sem necessidade de sincronização manual de arquivos.
 
-2. **Sincronização em Tempo Real (Multiplayer / Backend):**
-   * Evolução do modelo client-side para comunicação via WebSockets, permitindo que alterações feitas pelo mestre no combate sejam refletidas instantaneamente na tela dos jogadores em tempo real.
+2. **Grid Tático e Mapas 2D Simplificados:**
+   * Ferramenta enxuta e leve para posicionamento de tokens em mapa quadriculado com fog-of-war básico, mantendo a filosofia de zero sobrecarga operacional sem exigir renderizadores pesados.
 
-3. **Grid Tático e Mapas 2D Simplificados:**
-   * Ferramenta enxuta para posicionamento de fichas/tokens em mapa quadriculado sem a lentidão de VTTs pesados.
+3. **Compêndio de Regras e SRD Integrado:**
+   * Consulta rápida a tabelas de feitiços, monstros e regras comuns de sistemas abertos diretamente no painel do mestre.
 
 ---
 

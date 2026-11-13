@@ -59,7 +59,7 @@ Nesta documentação wiki, todo o conteúdo da apresentação da **P1** foi estr
    *Demonstração técnica e visual dos módulos entregues: Vitrine de Entrada, Área do Jogador (Ficha Solo), Painel do Mestre com Campanhas Unificadas, Fichas Parametrizáveis e Simulação de Combate.*
 
 6. **[🚀 6. Entregas da P2 e Próximos Passos](06-Roadmap-e-Proximos-Passos-P2)**  
-   *Consolidação dos avanços entregues na P2 (Vitrine, Ficha do Jogador, Portabilidade JSON, Acessibilidade) e próximos passos (Sincronização em tempo real e Temas customizados).*
+   *Consolidação dos avanços entregues na P2 (Vitrine, Ficha do Jogador, Portabilidade JSON, Acessibilidade, Temas e Criador de Temas) e próximos passos (Sincronização em tempo real e Grid 2D).*
 
 ---
 
@@ -74,3 +74,4 @@ Nesta documentação wiki, todo o conteúdo da apresentação da **P1** foi estr
 * **Área do Jogador Standalone (P2):** O jogador gerencia e edita sua própria ficha com inventário/mochila e dados vitais de forma 100% isolada, sem carregar menus do mestre.
 * **Portabilidade Total JSON (P2):** Exportação e importação tanto de campanhas inteiras quanto de fichas individuais avulsas.
 * **Acessibilidade e Feedback Sensorial (P2):** Ajuste de escala de texto, fonte para dislexia (Lexend), alto contraste, redução de animações e narração por voz de rolagens de dados.
+* **Suíte de Temas e Criador de Temas Customizados (P2):** 4 temas visuais integrados (Dark Obsidian, Pergaminho Fantasia, Cyberpunk Night e Grimdark Monocromo), criador dinâmico de temas com cores livres, suporte a imagem de fundo com overlay regulável, live preview e exportação/importação em JSON.

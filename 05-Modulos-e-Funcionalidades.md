@@ -1,6 +1,6 @@
 # ⚙️ 5. Módulos e Funcionalidades Desenvolvidas
 
-A entrega da **P2** do **OpenRPG** expandiu a plataforma para uma suíte completa composta por 5 módulos especializados:
+A entrega da **P2** do **OpenRPG** expandiu a plataforma para uma suíte completa composta por 6 módulos e subsistemas especializados:
 
 ---
 
@@ -51,6 +51,27 @@ Gerenciador de encontros focado em ritmo ágil e baixa sobrecarga operacional:
 * **Controle de Rodadas e Turnos:** Rastreamento do combatente ativo na rodada com atalhos de teclado (Espaço / Setas).
 * **Barras de Vida e Status:** Cálculo reativo com faixas visuais de integridade e indicador de baixa (`💀 Caído`).
 * **Munição e Armas:** Monitoramento de cartuchos e recargas para até 3 armas por participante.
+
+---
+
+
+
+## 5.6 Módulo Compartilhado: Sistema de Temas e Criador de Temas Customizados (`settings.js` & `style.css`)
+
+Subterrâneo a todas as telas da plataforma, o motor de personalização visual oferece ambientação imersiva e autonomia estética total para narradores e jogadores:
+* **Suíte de 4 Temas Pré-definidos:**
+  * **Dark Obsidian (Padrão):** Visual escuro moderno, equilibrado e elegante, ideal para uso noturno sem cansaço visual.
+  * **Pergaminho Fantasia:** Paleta sépia em tons terrosos, castanhos e âmbar, perfeita para ambientações medievais clássicas e fantasia de época.
+  * **Cyberpunk Night:** Tons escuros com contrastes marcantes em azul profundo e ciano neon elétrico, desenhado para cenários futuristas, sci-fi e alta tecnologia.
+  * **Grimdark Monocromo:** Estética minimalista monocromática em escala de cinzas e grafite com toques em vermelho carmesim, voltada para horror gótico, fantasia sombria e cenários de guerra brutal.
+* **Criador de Temas Customizados Interativo:**
+  * **Paleta de Cores Livre:** Controles tipo *color picker* para customização direta de Fundo da Aplicação (`--bg-app`), Fundo dos Painéis/Cards (`--bg-card`), Fundo da Barra Lateral (`--bg-sidebar`), Cor do Texto Principal (`--text-main`), Cor de Destaque (`--accent`) e Cor das Bordas (`--border-color`).
+  * **Cálculo Automático de Harmonia e Contraste:** O motor calcula dinamicamente variantes de luminosidade e transparência (`--bg-card-hover`, `--bg-input`, `--text-muted`, `--accent-hover`, `--accent-subtle`, `--border-hover`) a partir das cores escolhidas.
+  * **Imagem de Fundo Personalizada (Background Image):** Suporte nativo tanto a upload de arquivo de imagem local (convertido para DataURL no navegador) quanto inserção de link/URL externa.
+  * **Controle de Opacidade do Overlay:** Slider interativo (0% a 100%) para escurecer a imagem de fundo com camada gradiente calculada sobre a cor do app, garantindo legibilidade absoluta do texto e cards sobre qualquer gravura.
+  * **Live Preview em Tempo Real:** As alterações de cores e imagem são refletidas instantaneamente na interface enquanto o modal está aberto, com cancelamento inteligente (restaura exatamente o estado anterior caso o usuário cancele ou pressione Esc).
+  * **Portabilidade em Arquivos JSON:** Botões dedicados de **Exportar Tema** (gera download do arquivo `tema_<slug>.json`) e **Importar Tema** (carrega arquivos JSON de temas criados ou compartilhados pela comunidade).
+  * **Persistência Global Transversal:** O tema escolhido ou personalizado é sincronizado via `localStorage` e aplicado imediatamente a todos os módulos (`index.html`, `mestre.html`, `jogador.html`, `fichas.html` e `combate.html`).
 
 ---
 

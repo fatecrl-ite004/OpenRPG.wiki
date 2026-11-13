@@ -12,10 +12,11 @@ O escopo do projeto foi estruturado de forma incremental. Enquanto a **P1** cons
 ├─────────────────────────┼─────────────────────────┼────────────────────┤
 │ • Campanhas e Isolamento│ • Vitrine de Entrada    │ • Backend / Socket │
 │ • Fila de Iniciativa    │ • Área do Jogador (Solo)│ • Mapas táticos 2D │
-│ • HP, Dor e Munição     │ • Import / Export JSON  │ • Temas estéticos  │
-│ • Rolador Poliédrico    │ • Mochila / Inventário  │   customizados     │
-│ • Fichas Parametrizáveis│ • Acessibilidade & Voz  │ • Compêndio de SRD │
+│ • HP, Dor e Munição     │ • Import / Export JSON  │ • Compêndio de SRD │
+│ • Rolador Poliédrico    │ • Mochila / Inventário  │                    │
+│ • Fichas Parametrizáveis│ • Acessibilidade & Voz  │                    │
 │ • Bloco de Notas auto   │ • Campanhas no Painel   │                    │
+│                         │ • Temas & Criador Temas │                    │
 └─────────────────────────┴─────────────────────────┴────────────────────┘
 ```
 
@@ -42,6 +43,7 @@ O escopo do projeto foi estruturado de forma incremental. Enquanto a **P1** cons
 | **RF-15** | Mochila e Inventário | Campo estruturado de inventário em todas as fichas para registro de armas, armaduras e suprimentos. | Concluído (P2) ✅ |
 | **RF-16** | Backup e Portabilidade JSON | Exportação e importação de backup geral da campanha e de fichas individuais em formato `.json`. | Concluído (P2) ✅ |
 | **RF-17** | Acessibilidade e Feedback Sensorial | Modal de configurações com escala de texto, alto contraste, fonte Lexend (dislexia) e áudio/fala para dados. | Concluído (P2) ✅ |
+| **RF-18** | Temas e Criador de Temas Customizados | Alternância imediata entre 4 temas integrados (Dark Obsidian, Pergaminho, Cyberpunk, Grimdark) e Criador de Temas interativo com paleta de cores livre, suporte a imagem de fundo (arquivo local ou URL) com opacidade ajustável (0-100%), live preview e exportação/importação em JSON. | Concluído (P2) ✅ |
 
 ---
 
@@ -52,7 +54,7 @@ O escopo do projeto foi estruturado de forma incremental. Enquanto a **P1** cons
 | **RNF-01** | **Performance e Tempo de Resposta** | A aplicação carrega de forma instantânea (< 1s) e operações de renderização no DOM ocorrem em menos de 100ms. |
 | **RNF-02** | **Zero Dependências Pesadas** | Código desenvolvido em Vanilla JavaScript (ES6+), HTML5 e CSS3 nativos, sem necessidade de build ou frameworks pesados. |
 | **RNF-03** | **Persistência Confiável Client-Side** | Armazenamento local via `window.localStorage` serializado em JSON com partições dedicadas para Mestre e Jogador. |
-| **RNF-04** | **Usabilidade e Ergonomia Visual** | Interface sob paleta Dark Theme com contraste equilibrado, mitigando a fadiga ocular em sessões noturnas. |
+| **RNF-04** | **Usabilidade e Ergonomia Visual** | Interface com Design System flexível e suporte a múltiplos temas (Dark Obsidian, Pergaminho, Cyberpunk, Grimdark e Tema Customizado com imagem de fundo), contraste equilibrado e baixa fadiga ocular. |
 | **RNF-05** | **Isolamento de Contexto de Uso** | A tela do jogador e a vitrine não expõem ferramentas de campanha ou controle de mestre, garantindo foco funcional. |
 | **RNF-06** | **Compatibilidade Multiplataforma** | Compatível com todos os navegadores modernos (Google Chrome, Firefox, Edge, Safari e browsers mobile). |
 

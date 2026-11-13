@@ -24,14 +24,15 @@ flowchart TD
     end
 
     subgraph Shared["Design System & Suporte Compartilhado"]
-        CSS["🎨 style.css (Dark Design Tokens)"]
-        CFG["⚙️ settings.js (Acessibilidade, Toasts & Áudio)"]
+        CSS["🎨 style.css (Tokens de Design & Temas)"]
+        CFG["⚙️ settings.js (Temas, Acessibilidade, Toasts & Áudio)"]
     end
 
     subgraph Persistencia["Armazenamento Local (Client-Side)"]
         LS_CAMP[("🎲 LocalStorage: Campanhas, Combatentes, Fichas e Notas")]
         LS_SOLO[("🗡️ LocalStorage: openrpg_jogador_ficha")]
-        LS_CFG[("⚙️ LocalStorage: openrpg_configuracoes")]
+        LS_CFG[("⚙️ LocalStorage: openrpg_settings")]
+        LS_THM[("🎨 LocalStorage: openrpg_custom_theme")]
     end
 
     IDX -->|Entrar como Jogador| JOG
@@ -51,6 +52,7 @@ flowchart TD
     CBT <--> LS_CAMP
     JOG <--> LS_SOLO
     CFG <--> LS_CFG
+    CFG <--> LS_THM
 ```
 
 ---
@@ -60,8 +62,8 @@ flowchart TD
 | Camada / Recurso | Tecnologia Empregada | Justificativa Técnica |
 | :--- | :--- | :--- |
 | **Estrutura** | **HTML5 Semântico** | Tags semânticas (`<aside>`, `<main>`, `<nav>`, `<header>`), garantindo clareza estrutural e acessibilidade nativa. |
-| **Estilização** | **CSS3 Moderno** | Custom Properties (`--bg-app`, `--accent`, `--rpg-gold`), layouts Flexbox/Grid e regras CSS limpas sem dependências externas. |
-| **Comportamento** | **JavaScript (ES6+)** | Manipulação reativa de DOM, persistência local, sistema de notificações flutuantes (toasts) e Web Audio API / Speech Synthesis para rolagem de dados. |
+| **Estilização & Temas** | **CSS3 Moderno & Custom Properties** | Sistema dinâmico de tokens CSS (`--bg-app`, `--bg-card`, `--accent`, `--border-color`), com injeção de variáveis em `:root`, suporte a background-image com overlay e layouts responsivos Flexbox/Grid. |
+| **Comportamento** | **JavaScript (ES6+)** | Manipulação reativa de DOM, motor de temas e criador interativo com live preview, persistência local, sistema de notificações flutuantes (toasts) e Web Audio API / Speech Synthesis para dados. |
 | **Acessibilidade** | **A11y Tokens & Web APIs** | Ajuste dinâmico de escala de texto, tipografia Lexend para dislexia, modo de alto contraste e cancelamento de animações. |
 | **Persistência & Portabilidade** | **LocalStorage & JSON Blob** | Armazenamento cliente-side serializado com download e upload de arquivos `.json` estruturados. |
 
@@ -125,7 +127,8 @@ erDiagram
 * `openrpg_campanhas`: Vetor com todas as campanhas cadastradas.
 * `openrpg_campanha_ativa`: Objeto com a campanha atualmente selecionada.
 * `openrpg_jogador_ficha`: Ficha individual persistida do jogador na área standalone.
-* `openrpg_configuracoes`: Preferências de acessibilidade (escala, alto contraste, dislexia, áudio de dados e atalhos).
+* `openrpg_settings`: Preferências gerais e de acessibilidade (tema ativo, escala de fonte, alto contraste, dislexia, áudio de dados e atalhos).
+* `openrpg_custom_theme`: Definição do tema customizado criado pelo usuário (nome, variáveis CSS, imagem de fundo em DataURL/URL e opacidade do overlay).
 * `openrpg_fichas_<id>`: Fichas vinculadas à campanha `<id>`.
 * `openrpg_parametros_<id>`: Parâmetros customizados criados pelo mestre para a campanha `<id>`.
 * `openrpg_gm_notes_<id>`: Anotações da campanha salvas automaticamente.
